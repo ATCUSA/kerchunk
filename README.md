@@ -4,7 +4,7 @@
 
 Read, edit and write a Motorola GR1225 or R1225 repeater from Chrome or Edge on a computer. No install and no server. Settings stay in the browser: the page's security policy blocks it from sending anything.
 
-**Status: early.** The page passes its tests and a full browser run against a simulated repeater. It has not yet been used on a real one. The same messages and settings, sent by a Python script, did program a real 444-474 MHz GR1225.
+**Status:** the page works with a real 444-474 MHz GR1225. The other models have not been tried.
 
 ## What it edits
 
@@ -16,7 +16,7 @@ It warns about common mistakes, such as Bi-Directional mode, which can leave a s
 
 | Models | State |
 |---|---|
-| M44GRC90C2AA, 444-474 MHz | Method used on a real repeater |
+| M44GRC90C2AA, 444-474 MHz | Used on a real repeater |
 | The other six R1225 models, VHF and UHF | From research into Motorola's software. Not tried on a radio |
 
 Not mapped, so left untouched: DTMF, signaling and accessory pins. M1225 mobiles and P1225 portables are not supported. Try [Radius 1225 Studio](https://github.com/Sentinal777/radius-1225-studio).

@@ -12,7 +12,7 @@ export const DCS = `023 025 026 031 032 043 047 051 054 065 071 072 073 074 114 
 // Motorola's software sets an extra bit for these receive tones. Nobody knows why.
 const FLAGGED = new Set([...TONES.filter(t => +t <= 114.8), '179.9', '203.5', '206.5', '225.7', '229.1', '250.3', '254.1']);
 // Limits in MHz, then where the transmit ranges start and how wide they are, then the receive range edges.
-// `tried` means this page's method has been used on a real one.
+// `tried` means this page has been used on a real one.
 const V146 = { lo: 146, hi: 174, tx0: 144, txStep: 4, edges: [154, 164] };
 const U444 = { lo: 444, hi: 474, tx0: 441.85, txStep: 4.3, edges: [454, 464] };
 export const MODELS = {
