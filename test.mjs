@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as cp from './public/codeplug.js';
+import { build, FILE } from './build-guide.mjs';
 import { WIDE_TIPS, CHANNEL_TIPS, ID_TIPS } from './public/tips.js';
 import { readAll, writeChanges, blocks, setSleep } from './public/radio.js';
 setSleep(async () => {});
@@ -89,6 +90,11 @@ test('settings, ID and channel edits undo cleanly', () => {
 
 test('every setting has an explanation', () => {
   for (const [a, b] of [[cp.WIDE, WIDE_TIPS], [cp.FIELDS, CHANNEL_TIPS], [cp.ID_LABELS, ID_TIPS]]) assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort());
+});
+
+test('the guide is up to date with tips.js', () => {
+  const html = readFileSync(FILE, 'utf8');
+  assert.equal(build(html), html, 'run: node build-guide.mjs');
 });
 
 test('damaged and foreign files are refused', () => {

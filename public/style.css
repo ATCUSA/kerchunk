@@ -34,3 +34,4 @@ nav{display:flex;gap:4px 22px;overflow-x:auto;background:var(--soft);padding:4px
 .guide img{display:block;width:100%;max-width:420px;height:auto;margin:16px auto}.small{min-width:0}
 dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0}
 @media(min-width:900px){.guide{margin-left:max(0px,calc(50vw - 596px))}}
+.prose{max-width:760px}.prose h2{margin-top:32px}h3{font-size:18px;margin:20px 0 4px}.prose p{margin:0}

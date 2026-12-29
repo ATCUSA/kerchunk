@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How to Program a Motorola GR1225 Repeater: Cable and Fixes</title>
+<meta name="description" content="Step by step guide to programming a Motorola GR1225 or R1225: make the USB cable, read and write settings, and fix a repeater that receives but won't repeat.">
+<link rel="canonical" href="https://kerchunk.acole.dev/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerchunk">
+<meta property="og:title" content="How to Program a Motorola GR1225 Repeater: Cable and Fixes">
+<meta property="og:description" content="Step by step guide to programming a Motorola GR1225 or R1225: make the USB cable, read and write settings, and fix a repeater that receives but won't repeat.">
+<meta property="og:url" content="https://kerchunk.acole.dev/guide/">
+<meta property="og:image" content="https://kerchunk.acole.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kerchunk: program a Motorola GR1225 repeater from your browser">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to program a Motorola GR1225 repeater", "url": "https://kerchunk.acole.dev/guide/", "image": "https://kerchunk.acole.dev/og.png", "datePublished": "2026-12-28", "isPartOf": {"@type": "WebSite", "name": "Kerchunk", "url": "https://kerchunk.acole.dev/"}}</script>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <h1>How to program a Motorola GR1225 repeater</h1>
+  <p>From cable to first contact, with every setting explained</p>
+  <div class="bar"><a class="button" href="../">Open the programmer</a></div>
+</header>
+<nav aria-label="Sections"><a href="#need">What you need</a><a href="#cable">Cable</a><a href="#program">Program it</a><a href="#radio">Your radio</a><a href="#settings">Settings</a><a href="#help">Fix problems</a><a href="#antenna">Before the antenna</a></nav>
+<main class="guide">
+<section id="need"><h2>What you need</h2>
+<ul>
+  <li>A GR1225 or R1225 repeater, and a <strong>dummy load</strong> on it until everything works. It may transmit as soon as it starts.</li>
+  <li>Chrome or Edge on a computer.</li>
+  <li>A programming cable, bought or made as below.</li>
+  <li>A license that covers your frequencies. Check that this older business radio is allowed for your use.</li>
+</ul></section>
+
+<section id="cable"><h2>Make a GR1225 programming cable</h2>
+<p>You need a USB serial board with 3.3 V or 5 V logic (a CP2104 board works), a 1N4148 diode, a network cable with a T568B plug, and a multimeter.</p>
+<img src="../wiring.svg" width="420" height="650" alt="Orange pin 2 goes to RXD, and through a diode to TXD with the stripe facing TXD. White and blue pin 5 goes to GND.">
+<ol>
+  <li>Cut one end off the network cable. Use only <strong>orange</strong> and <strong>white/blue</strong>.</li>
+  <li>Cover each unused wire separately. <strong>Brown carries about 8 V.</strong></li>
+  <li>With only the cable in the front mic jack and the repeater on, measure orange to white/blue. Expect about 5 V. Stop if it is well above that.</li>
+  <li>Unplug everything, then solder: white/blue to GND, orange to RXD, and the diode from orange to TXD with its <strong>stripe on TXD</strong>.</li>
+  <li>Hold the diode and wires down with tape or glue. The diode's legs snap easily.</li>
+</ol>
+<p><strong>Never plug this cable into a network port.</strong> Follow the names printed on your board, because pin order varies.</p></section>
+
+<section id="program"><h2>Program it</h2>
+<p><strong>Restart before every read, write and verify:</strong> turn the repeater off for 10 seconds, turn it on and wait 30 seconds. Otherwise it often stays silent.</p>
+<ol>
+  <li><strong>Read.</strong> Press Read repeater and pick your cable. A backup lands in your downloads. Copy it somewhere safe.</li>
+  <li><strong>Edit.</strong> Change what you need. Look at "Worth checking" for common mistakes. Press <strong>?</strong> beside any setting for help.</li>
+  <li><strong>Write.</strong> Restart, then press Write to repeater. It reads the repeater again, shows the changes and asks you to confirm. Don't unplug anything while it writes.</li>
+  <li><strong>Verify.</strong> Restart, then press Verify. You want "All 640 bytes match".</li>
+  <li><strong>Test.</strong> Unplug the cable, restart, pick the channel and try it.</li>
+</ol>
+<p>If a write is cut off, restart the repeater and write again. To go back to how it was, open your backup file and write that.</p>
+<p>To make many evenly spaced channels, use <strong>Add several channels at once</strong>. A receive offset of 5 means the repeater listens 5 MHz above where it transmits.</p></section>
+
+<section id="radio"><h2>Set up your radio</h2>
+<p>Your radio does the opposite of the repeater. For example, using made-up channel settings:</p>
+<div class="scroll"><table class="small"><thead><tr><th></th><th>Repeater</th><th>Your radio</th></tr></thead><tbody>
+<tr><th>Receives</th><td>455.000</td><td>450.000</td></tr>
+<tr><th>Transmits</th><td>450.000</td><td>455.000</td></tr>
+<tr><th>Tone</th><td>Receive tone 100.0</td><td>Transmit tone 100.0</td></tr></tbody></table></div>
+<p>Leave your radio's receive tone off while testing. Match narrow or wide too.</p></section>
+
+<section id="settings"><h2>What each setting does</h2>
+<h3>Repeater</h3><dl id="wide">
+<dt>Operation mode</dt><dd>Uni-Directional is right for one repeater: it listens on one frequency and repeats on another. Bi-Directional is meant for two R1225s working together. A single repeater left in that mode can hear you and never repeat.</dd>
+<dt>RPT EN button</dt><dd>Repeater Enable lets the front button turn repeating on and off. Its light should be on when you want it to repeat.</dd>
+<dt>Hang time</dt><dd>How long it keeps transmitting after someone stops talking. 1 to 3 seconds stops it dropping between replies. Longer means more heat.</dd>
+<dt>Permanent on-hook</dt><dd>The repeater checks whether a microphone is hanging up. With nothing in the mic jack it can think the mic is in use, and the Monitor light stays on. This setting tells it the mic is always hung up. Our best guess is that it is good practice when no mic is connected.</dd>
+<dt>Courtesy beep</dt><dd>Sends a short beep when someone stops talking, so others know they can reply.</dd>
+<dt>Repeater audio</dt><dd>Flat passes audio through mostly unchanged. EIA shapes it the standard way. If your repeater already sounds good, leave this alone.</dd>
+<dt>Mute internal speaker</dt><dd>Turns off the speaker in the repeater. It does not change what goes out over the air. Leave this off while testing, so you can hear what it receives.</dd>
+<dt>Start in Monitor</dt><dd>Starts with the receiver open, so you hear everything, including noise. Normally off.</dd>
+<dt>Unmute rule</dt><dd>Decides which signals must be present before the speaker opens. It matters mainly with signaling, which this page cannot edit. We have not tested the difference.</dd>
+<dt>Handset</dt><dd>For a telephone-style handset instead of a normal microphone. Leave it off without one.</dd>
+<dt>Flat transmit DPL polarity</dt><dd>Changes the polarity of digital tones when flat audio is used. Try it only if digital tones are not recognized by your radios.</dd>
+<dt>Option board</dt><dd>Tells the repeater which add-on board is fitted inside. Most have none. The wrong choice may stop features working.</dd>
+</dl>
+<h3>Channels</h3><dl id="channel">
+<dt>Shows as</dt><dd>The two-digit number shown on the front of the repeater.</dd>
+<dt>Receives</dt><dd>The frequency the repeater listens on. Your radios transmit on this one.</dd>
+<dt>Transmits</dt><dd>The frequency the repeater talks on. Your radios listen on this one. Leave it blank for receive only.</dd>
+<dt>Receive tone</dt><dd>The tone your radio must send before the repeater responds. With None, any signal or noise can set it off. A missing or wrong tone looks like a broken repeater: the receive light flashes and nothing is repeated.</dd>
+<dt>Transmit tone</dt><dd>The tone the repeater sends. Radios can use it to stay quiet unless the signal is from your repeater. It can match the receive tone.</dd>
+<dt>Time-out</dt><dd>The longest single transmission, in seconds, from 0 to 255. It protects the repeater if a button gets stuck. 180 is a common choice. We have not tested what 0 does, so avoid it.</dd>
+<dt>High power</dt><dd>Ticked is high power, clear is low. Those are the only two choices. The actual watts are set when the radio is tuned, so use a wattmeter. Low runs cooler and is easier on a duplexer.</dd>
+<dt>Narrow</dt><dd>Ticked is 12.5 kHz spacing, clear is 20 to 30 kHz. Your radios must match, or audio will be quiet or distorted. Your license or band plan may decide this for you.</dd>
+<dt>X-Pand</dt><dd>Motorola's noise reducer, also called companding. It squeezes loud and quiet sounds together when sending and stretches them out when receiving. Leave it off unless every radio on the channel has compatible companding turned on. We have not tested it through a repeater.</dd>
+</dl>
+<h3>Morse ID</h3><dl id="ident">
+<dt>Send a Morse ID</dt><dd>Sends your call sign in Morse code. Check whether your license needs it and how often.</dd>
+<dt>Call sign</dt><dd>Your call sign: up to 12 letters, digits or /.</dd>
+<dt>When</dt><dd>Only after activity stays quiet when nobody is using the repeater. Always sends it on schedule all day. The repeater may also send it when it starts.</dd>
+<dt>How often</dt><dd>The time between IDs. The repeater offers only 10 or 15 minutes.</dd>
+<dt>Pitch</dt><dd>How high the Morse beeps sound. 1000 Hz is easy to hear without being shrill.</dd>
+<dt>Can be interrupted</dt><dd>When on, someone talking cuts the ID off, which may leave it incomplete. When off, it finishes.</dd>
+<dt>Keep it off the speaker</dt><dd>Keeps the ID out of the repeater's own speaker. It is still sent over the air.</dd>
+<dt>PL strip</dt><dd>We believe this leaves the tone out while the ID is sent, so radios set to need a tone stay quiet. We have not confirmed it.</dd>
+</dl></section>
+
+<section id="help"><h2>Fix problems</h2>
+<dl>
+  <dt>The repeater receives but won't repeat: the light flashes, but it never transmits</dt><dd>Set Operation mode to <strong>Uni-Directional</strong> first. This is what fixed ours. Then check that the RPT EN light is on, your radio sends the right tone, and Permanent on-hook is on if you have no mic.</dd>
+  <dt>It worked until a tone was added</dt><dd>Set the same transmit tone on your radio.</dd>
+  <dt>The yellow Monitor light stays on</dt><dd>Turn on Permanent on-hook, or plug in a microphone and hang it up.</dd>
+  <dt>"No echo from the cable"</dt><dd>Check that the repeater is on, then check the diode, its direction and the solder joints.</dd>
+  <dt>"The repeater did not answer"</dt><dd>Restart it and wait the full 30 seconds.</dd>
+  <dt>"Could not open the cable"</dt><dd>Close other programs using it. On Linux, add yourself to the dialout group (uucp on Arch) and log in again.</dd>
+  <dt>"Belongs to a different repeater"</dt><dd>Each backup only fits the repeater it came from. Read the new one and enter the settings there.</dd>
+</dl></section>
+
+<section id="antenna"><h2>Before the antenna goes up</h2>
+<ul>
+  <li><strong>Measure the power</strong> before and after the duplexer.</li>
+  <li><strong>Tune the duplexer for your frequencies.</strong> Programming the repeater doesn't do that. A different channel may need different tuning.</li>
+  <li><strong>Test with a weak, distant radio.</strong> If it turns choppy when the repeater starts transmitting, the transmitter is drowning out the receiver.</li>
+  <li><strong>Check the antenna</strong> with an analyzer before connecting the repeater. Never connect the analyzer to a radio that might transmit.</li>
+  <li><strong>Listen first</strong> for other people on the frequency.</li>
+</ul></section>
+</main>
+<footer><p><a href="https://github.com/ATCUSA/kerchunk">Source code and bug reports</a>. Free software, GPL-3.0. Use it at your own risk. Not made or approved by Motorola.</p></footer>
+</body>
+</html>

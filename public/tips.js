@@ -9,9 +9,9 @@ export const WIDE_TIPS = {
   audio: 'Flat passes audio through mostly unchanged. EIA shapes it the standard way. If your repeater already sounds good, leave this alone.',
   mute: 'Turns off the speaker in the repeater. It does not change what goes out over the air. Leave this off while testing, so you can hear what it receives.',
   monitor: 'Starts with the receiver open, so you hear everything, including noise. Normally off.',
-  unmute: 'Decides which signals must be present before the speaker opens. It matters mainly with signalling, which this page cannot edit. We have not tested the difference.',
+  unmute: 'Decides which signals must be present before the speaker opens. It matters mainly with signaling, which this page cannot edit. We have not tested the difference.',
   handset: 'For a telephone-style handset instead of a normal microphone. Leave it off without one.',
-  flatDpl: 'Changes the polarity of digital tones when flat audio is used. Try it only if digital tones are not recognised by your radios.',
+  flatDpl: 'Changes the polarity of digital tones when flat audio is used. Try it only if digital tones are not recognized by your radios.',
   board: 'Tells the repeater which add-on board is fitted inside. Most have none. The wrong choice may stop features working.',
 };
 export const CHANNEL_TIPS = {
@@ -22,11 +22,11 @@ export const CHANNEL_TIPS = {
   txTone: 'The tone the repeater sends. Radios can use it to stay quiet unless the signal is from your repeater. It can match the receive tone.',
   timeout: 'The longest single transmission, in seconds, from 0 to 255. It protects the repeater if a button gets stuck. 180 is a common choice. We have not tested what 0 does, so avoid it.',
   high: 'Ticked is high power, clear is low. Those are the only two choices. The actual watts are set when the radio is tuned, so use a wattmeter. Low runs cooler and is easier on a duplexer.',
-  narrow: 'Ticked is 12.5 kHz spacing, clear is 20 to 30 kHz. Your radios must match, or audio will be quiet or distorted. Your licence or band plan may decide this for you.',
+  narrow: 'Ticked is 12.5 kHz spacing, clear is 20 to 30 kHz. Your radios must match, or audio will be quiet or distorted. Your license or band plan may decide this for you.',
   xpand: 'Motorola\'s noise reducer, also called companding. It squeezes loud and quiet sounds together when sending and stretches them out when receiving. Leave it off unless every radio on the channel has compatible companding turned on. We have not tested it through a repeater.',
 };
 export const ID_TIPS = {
-  on: 'Sends your call sign in Morse code. Check whether your licence needs it and how often.',
+  on: 'Sends your call sign in Morse code. Check whether your license needs it and how often.',
   text: 'Your call sign: up to 12 letters, digits or /.',
   when: 'Only after activity stays quiet when nobody is using the repeater. Always sends it on schedule all day. The repeater may also send it when it starts.',
   minutes: 'The time between IDs. The repeater offers only 10 or 15 minutes.',

@@ -222,7 +222,7 @@ export const WIDE = {
   audio: { label: 'Repeater audio', help: 'How audio is passed through.', ...choice(0x46, 0x80, [[0x80, 'Flat'], [0, 'EIA (shaped)']]) },
   mute: { label: 'Mute internal speaker', ...bit(0x46, 0x10) },
   monitor: { label: 'Start in Monitor', help: 'Opens the receiver at power-up.', ...bit(0x42, 0x80) },
-  unmute: { label: 'Unmute rule', help: 'Motorola names. Leave as is unless you use signalling.', ...choice(0x42, 0x20, [[0, 'AND/OR'], [0x20, 'AND/STD']]) },
+  unmute: { label: 'Unmute rule', help: 'Motorola names. Leave as is unless you use signaling.', ...choice(0x42, 0x20, [[0, 'AND/OR'], [0x20, 'AND/STD']]) },
   handset: { label: 'Handset', help: 'For a telephone-style handset.', ...bit(0x46, 0x20) },
   flatDpl: { label: 'Flat transmit DPL polarity', help: 'Only matters with digital tones.', ...bit(0x47, 0x01) },
   board: { label: 'Option board', help: 'Codes come from the M1225 mobile and are not confirmed on a repeater.',

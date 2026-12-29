@@ -93,7 +93,7 @@ function channelCell(i, key) {
 function structure(change) { if (apply(change)) render(); }
 
 function render() {
-  $('intro').hidden = true;
+  $('intro').hidden = $('more').hidden = true;
   $('editor').hidden = false;
   $('about').textContent = `${cp.model(image).name}, ${cp.model(image).lo} to ${cp.model(image).hi} MHz, serial number ${cp.serial(image)}`;
   $('wide').replaceChildren(...Object.entries(cp.WIDE).map(([k, f]) => labelled(f.label, f.help, control(f, () => f.get(image), (b, v) => cp.setWide(b, k, v)), WIDE_TIPS[k])));

@@ -4,23 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Read, edit and write a Motorola GR1225 or R1225 repeater from your browser. Free, open source, nothing is uploaded.">
-<title>Kerchunk: GR1225 web programmer</title>
+<title>Motorola GR1225 Programming Software Online | Kerchunk</title>
+<meta name="description" content="Free tool to read, edit and write Motorola GR1225 and R1225 repeaters from Chrome or Edge. Set frequencies, tones, repeater mode and Morse ID. No install.">
+<link rel="canonical" href="https://kerchunk.acole.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerchunk">
+<meta property="og:title" content="Motorola GR1225 Programming Software Online | Kerchunk">
+<meta property="og:description" content="Free tool to read, edit and write Motorola GR1225 and R1225 repeaters from Chrome or Edge. Set frequencies, tones, repeater mode and Morse ID. No install.">
+<meta property="og:url" content="https://kerchunk.acole.dev/">
+<meta property="og:image" content="https://kerchunk.acole.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kerchunk: program a Motorola GR1225 repeater from your browser">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kerchunk", "url": "https://kerchunk.acole.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux, ChromeOS", "browserRequirements": "Chrome or Edge on a computer", "description": "Read, edit and write Motorola GR1225 and R1225 repeaters from a web browser.", "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <header>
-  <h1>Kerchunk</h1>
-  <p>Program Motorola GR1225 and R1225 repeaters, VHF and UHF, from your browser</p>
+  <h1>Kerchunk: Motorola GR1225 programmer</h1>
+  <p>Program GR1225 and R1225 repeaters, VHF and UHF, from your browser</p>
   <div class="bar">
     <button id="read">Read repeater</button>
     <button id="open" class="quiet">Open file</button>
     <button id="save" class="quiet" disabled>Save file</button>
     <button id="write" disabled>Write to repeater</button>
     <button id="verify" class="quiet" disabled>Verify</button>
-    <a class="button quiet" href="guide.html" target="_blank">Guide</a>
+    <a class="button quiet" href="guide/" target="_blank">Guide</a>
   </div>
   <input id="file" type="file" accept=".bin" hidden>
 </header>
@@ -36,9 +48,24 @@
       <li>Turn the repeater off for 10 seconds, turn it on and wait 30 seconds.</li>
       <li>Press <strong>Read repeater</strong> and choose your cable. It takes about a minute and saves a backup file.</li>
     </ol>
-    <p>First time? <a href="guide.html" target="_blank">The guide</a> covers making the cable, each step and every setting.</p>
+    <p>First time? <a href="guide/" target="_blank">The guide</a> covers making the cable, each step and every setting.</p>
     <p>No repeater handy? <button id="example" class="link">Look around with an example</button></p>
     <p class="fine">Your settings stay on this computer. The page is blocked from sending anything anywhere. This is a hobby project, not made or approved by Motorola. Use it at your own risk and keep your first backup.</p>
+  </section>
+  <section id="more" class="prose">
+    <h2>What you can program</h2>
+    <p>Up to 16 channels with receive and transmit frequencies, CTCSS (PL) and DCS (DPL) tones, power, narrow or wide spacing, and time-out. You can also set the operation mode, hang time, courtesy beep, permanent on-hook, RPT EN button, audio and Morse ID (CWID).</p>
+    <h2>Common questions</h2>
+    <h3>Do I need Motorola's RSS software?</h3>
+    <p>Not for the settings listed here. This page talks to the repeater through a USB programming cable. DTMF, signaling and accessory pins aren't supported yet.</p>
+    <h3>Why does my GR1225 receive but not repeat?</h3>
+    <p>Check the operation mode first. A single repeater set to Bi-Directional can hear you and never transmit. Set it to Uni-Directional. A missing tone on your radio looks the same. <a href="guide/#help" target="_blank">See all the fixes</a>.</p>
+    <h3>Which repeaters does it work with?</h3>
+    <p>It covers the seven R1225 models, from 136 to 174 MHz and 444 to 514 MHz. Only the 444 to 474 MHz model's method has been used on a real repeater. The GR1225 is an R1225 in a cabinet. M1225 mobiles and P1225 portables aren't supported.</p>
+    <h3>What cable do I need?</h3>
+    <p>A USB serial cable wired for the front mic jack. <a href="guide/#cable" target="_blank">Make one from a network cable and a diode</a>.</p>
+    <h3>Does it work on Windows, Mac and Linux?</h3>
+    <p>It should work on any of them in Chrome or Edge, which can use USB serial cables. Phones, Safari and most other browsers can only open and edit saved files.</p>
   </section>
   <div id="editor" hidden>
     <p id="about"></p>
@@ -69,7 +96,7 @@
   </div>
 </main>
 <footer>
-  <p><a href="https://github.com/ATCUSA/kerchunk">Source code and bug reports</a>. Free software, GPL-3.0. Message format from <a href="https://github.com/Sentinal777/radius-1225-studio">Radius 1225 Studio</a> and Kamil Palkowski's codeplug_tool. Memory map from the notes of <a href="https://github.com/thatSFguy/modern_Motorola_RSS">modern_Motorola_RSS</a>. DTMF, signalling and accessory pin settings aren't mapped yet. They are left untouched.</p>
+  <p><a href="https://github.com/ATCUSA/kerchunk">Source code and bug reports</a>. Free software, GPL-3.0. Message format from <a href="https://github.com/Sentinal777/radius-1225-studio">Radius 1225 Studio</a> and Kamil Palkowski's codeplug_tool. Memory map from the notes of <a href="https://github.com/thatSFguy/modern_Motorola_RSS">modern_Motorola_RSS</a>. DTMF, signaling and accessory pin settings aren't mapped yet. They are left untouched.</p>
 </footer>
 <dialog id="dialog"><h2 id="dtitle"></h2><div id="dbody"></div><div class="bar"><button id="dyes"></button><button id="dno" class="quiet">Cancel</button></div></dialog>
 </body>
