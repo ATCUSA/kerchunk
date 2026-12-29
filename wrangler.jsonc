@@ -4,6 +4,10 @@
 	"compatibility_date": "2026-12-01",
 	// Static site only: no Worker script and no build step.
 	"assets": { "directory": "./public" },
-	"routes": [{ "pattern": "kerchunk.acole.dev", "custom_domain": true }],
+	// Same site on both. The pages name kerchunk.acole.dev as the main address, so search engines don't see two copies.
+	"routes": [
+		{ "pattern": "kerchunk.acole.dev", "custom_domain": true },
+		{ "pattern": "kerchunk.openrms.dev", "custom_domain": true }
+	],
 	"previews": {}
 }

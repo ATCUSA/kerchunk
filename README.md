@@ -1,6 +1,6 @@
 # Kerchunk
 
-**https://kerchunk.acole.dev**
+**https://kerchunk.acole.dev** (also at https://kerchunk.openrms.dev)
 
 Read, edit and write a Motorola GR1225 or R1225 repeater from Chrome or Edge on a computer. No install and no server. Settings stay in the browser: the page's security policy blocks it from sending anything.
 
