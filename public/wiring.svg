@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" width="420" height="650" viewBox="0 0 420 650" role="img" aria-label="RJ45 plug at top with orange pin 2 going to RXD and through a diode to TXD, and white and blue pin 5 going to GND on the CP2104 board at the bottom"><rect width="420" height="650" fill="#e6eef0"/>
+<g fill="none" stroke-linecap="round">
+<!-- jacket shadow + plug -->
+<rect x="98" y="38" width="240" height="138" rx="8" fill="#10232b" opacity=".18"/>
+<rect x="90" y="30" width="240" height="138" rx="8" fill="#f4fbfd" stroke="#10232b" stroke-width="2"/>
+<g stroke-width="8">
+<path d="M119 76C119 130 176 130 176 176" stroke="#fff"/><path d="M119 76C119 130 176 130 176 176" stroke="#f47a14" stroke-dasharray="7 13" stroke-linecap="butt"/>
+<path d="M171 76C171 130 190 130 190 176" stroke="#fff"/><path d="M171 76C171 130 190 130 190 176" stroke="#2f9150" stroke-dasharray="7 13" stroke-linecap="butt"/>
+<path d="M197 76C197 130 204 130 204 176" stroke="#2466c9"/>
+<path d="M249 76C249 130 226 130 226 176" stroke="#2f9150"/>
+<path d="M275 76C275 130 236 130 236 176" stroke="#fff"/><path d="M275 76C275 130 236 130 236 176" stroke="#7a4a22" stroke-dasharray="7 13" stroke-linecap="butt"/>
+<path d="M301 76C301 130 246 130 246 176" stroke="#7a4a22"/>
+<path d="M145 76C145 130 184 130 184 176" stroke="#f47a14"/>
+<path d="M223 76C223 130 216 130 216 176" stroke="#fff"/><path d="M223 76C223 130 216 130 216 176" stroke="#2466c9" stroke-dasharray="7 13" stroke-linecap="butt"/>
+</g>
+<!-- unused stubs -->
+<g stroke-width="7">
+<path d="M180 236Q170 256 142 258" stroke="#f9b67c"/><path d="M182 236Q176 266 150 274" stroke="#cfe9d3"/><path d="M186 236Q182 276 160 288" stroke="#2466c9"/>
+<path d="M232 236Q242 268 262 284" stroke="#2f9150"/><path d="M236 236Q248 262 270 270" stroke="#dcc7b4"/><path d="M240 236Q252 250 286 250" stroke="#7a4a22"/>
+</g>
+<path d="M282 250H300" stroke="#c4161c" stroke-width="13"/>
+<!-- the two used wires -->
+<path d="M200 236V348" stroke="#10232b" stroke-width="11"/><path d="M200 236V348" stroke="#f47a14" stroke-width="8"/>
+<path d="M216 236C216 330 290 300 290 380V490" stroke="#10232b" stroke-width="11"/><path d="M216 236C216 330 290 300 290 380V490" stroke="#fff" stroke-width="8"/><path d="M216 236C216 330 290 300 290 380V490" stroke="#2466c9" stroke-width="8" stroke-dasharray="9 15" stroke-linecap="butt"/>
+<rect x="164" y="160" width="94" height="80" rx="9" fill="#56666e" stroke="#10232b" stroke-width="2"/><path d="M174 168V232" stroke="#87979f" stroke-width="5"/>
+</g>
+<g fill="#e3b341" stroke="#7c5a0b"><rect x="112" y="34" width="14" height="44"/><rect x="138" y="34" width="14" height="44"/><rect x="164" y="34" width="14" height="44"/><rect x="190" y="34" width="14" height="44"/><rect x="216" y="34" width="14" height="44"/><rect x="242" y="34" width="14" height="44"/><rect x="268" y="34" width="14" height="44"/><rect x="294" y="34" width="14" height="44"/></g>
+<g fill="#10232b" font-size="16" text-anchor="middle"><text x="119" y="22">1</text><text x="145" y="22" font-weight="700" font-size="20">2</text><text x="171" y="22">3</text><text x="197" y="22">4</text><text x="223" y="22" font-weight="700" font-size="20">5</text><text x="249" y="22">6</text><text x="275" y="22">7</text><text x="301" y="22">8</text></g>
+<!-- board -->
+<rect x="58" y="478" width="320" height="126" rx="8" fill="#10232b" opacity=".18"/>
+<rect x="50" y="470" width="320" height="126" rx="8" fill="#b3202e" stroke="#10232b" stroke-width="2"/>
+<rect x="172" y="580" width="78" height="56" rx="5" fill="#cbd3d7" stroke="#10232b" stroke-width="2"/><rect x="184" y="612" width="54" height="12" fill="#7f8c92"/>
+<rect x="164" y="532" width="94" height="38" rx="3" fill="#1b2023"/><text x="211" y="557" fill="#fff" font-size="16" text-anchor="middle">CP2104</text>
+<g fill="#e3b341" stroke="#7c5a0b" stroke-width="2"><circle cx="130" cy="490" r="10"/><circle cx="200" cy="490" r="10"/><circle cx="290" cy="490" r="10"/><circle cx="345" cy="490" r="10"/></g>
+<g fill="#fff" font-size="16" font-weight="600" text-anchor="middle"><text x="130" y="521">TXD</text><text x="200" y="521">RXD</text><text x="290" y="521">GND</text><text x="341" y="521">Power</text></g>
+<!-- leads and diode -->
+<g fill="none" stroke="#10232b" stroke-width="4" stroke-linecap="round"><path d="M200 348V490M200 348H146Q130 348 130 364V490"/></g>
+<rect x="115" y="378" width="30" height="62" rx="6" fill="#e58a4e" stroke="#10232b" stroke-width="2"/><rect x="115" y="420" width="30" height="11" fill="#10232b"/>
+<circle cx="200" cy="348" r="10" fill="#dfe6e9" stroke="#10232b" stroke-width="2"/>
+<g fill="#10232b" font-size="16">
+<text x="8" y="262">Five others:</text><text x="8" y="281">insulate each</text>
+<text x="308" y="247" font-weight="700">Brown: 8 V</text><text x="308" y="266">insulate</text>
+<text x="188" y="328" text-anchor="end" font-weight="700">Orange</text>
+<text x="306" y="372" font-weight="700">White/blue</text>
+<text x="104" y="394" text-anchor="end" font-weight="700">Diode</text><text x="104" y="413" text-anchor="end">1N4148</text><text x="104" y="432" text-anchor="end">stripe down</text>
+<text x="212" y="414">joint</text>
+<path d="M232 398L211 358" stroke="#10232b" stroke-width="1.5"/>
+<text x="345" y="462" text-anchor="middle">unused</text>
+</g></svg>

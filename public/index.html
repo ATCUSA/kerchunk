@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Read, edit and write a Motorola GR1225 or R1225 repeater from your browser. Free, open source, nothing is uploaded.">
+<title>Kerchunk: GR1225 web programmer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Kerchunk</h1>
+  <p>Program Motorola GR1225 and R1225 repeaters, VHF and UHF, from your browser</p>
+  <div class="bar">
+    <button id="read">Read repeater</button>
+    <button id="open" class="quiet">Open file</button>
+    <button id="save" class="quiet" disabled>Save file</button>
+    <button id="write" disabled>Write to repeater</button>
+    <button id="verify" class="quiet" disabled>Verify</button>
+    <a class="button quiet" href="guide.html" target="_blank">Guide</a>
+  </div>
+  <input id="file" type="file" accept=".bin" hidden>
+</header>
+<div id="status" role="status" hidden><span id="message"></span><progress id="progress" hidden></progress></div>
+<main>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <p id="unsupported" class="note" hidden>This browser can't talk to a USB cable. Use Chrome or Edge on a computer. You can still open and edit files here.</p>
+  <section id="intro">
+    <p class="note"><strong>Early version.</strong> It has passed its tests with a simulated repeater, but has not been used on a real one yet. The same method, run from a script, has programmed a real 444 to 474 MHz GR1225.</p>
+    <h2>Start with a backup</h2>
+    <ol>
+      <li>Connect a <strong>dummy load</strong> and plug the programming cable into the front mic jack.</li>
+      <li>Turn the repeater off for 10 seconds, turn it on and wait 30 seconds.</li>
+      <li>Press <strong>Read repeater</strong> and choose your cable. It takes about a minute and saves a backup file.</li>
+    </ol>
+    <p>First time? <a href="guide.html" target="_blank">The guide</a> covers making the cable, each step and every setting.</p>
+    <p>No repeater handy? <button id="example" class="link">Look around with an example</button></p>
+    <p class="fine">Your settings stay on this computer. The page is blocked from sending anything anywhere. This is a hobby project, not made or approved by Motorola. Use it at your own risk and keep your first backup.</p>
+  </section>
+  <div id="editor" hidden>
+    <p id="about"></p>
+    <section id="warnbox" class="note"><h2>Worth checking</h2><ul id="warnings"></ul></section>
+    <section><h2>Repeater settings</h2><div id="wide" class="grid"></div></section>
+    <section>
+      <h2>Channels</h2>
+      <div class="scroll"><table><thead id="heads"></thead><tbody id="channels"></tbody></table></div>
+      <p class="fine">Frequencies are in MHz, from the repeater's side. Your radio does the opposite. Leave Transmits blank for receive only. DCS codes end in N (normal) or I (inverted).</p>
+      <div class="bar">
+        <button id="add" class="quiet">Add channel</button>
+      </div>
+      <details><summary>Add several channels at once</summary>
+        <div class="grid">
+          <label class="field"><b>First transmit frequency, MHz</b><input id="runTx" inputmode="decimal" autocomplete="off"></label>
+          <label class="field"><b>Receive offset, MHz</b><input id="runOffset" autocomplete="off"><small>Such as 5, -5, 0.6 or -0.6</small></label>
+          <label class="field"><b>Spacing, kHz</b><input id="runStep" inputmode="decimal" value="25" autocomplete="off"></label>
+          <label class="field"><b>How many</b><input id="runCount" inputmode="numeric" value="4" autocomplete="off"></label>
+          <label class="field"><b>Tone, both ways</b><select id="runTone"></select></label>
+          <label class="field check"><input id="runReplace" type="checkbox"><b>Replace the channels already there</b></label>
+        </div>
+        <p><button id="run" class="quiet">Add these channels</button></p>
+      </details>
+    </section>
+    <section><h2>Morse ID</h2><div id="ident" class="grid"></div></section>
+    <section><h2>Your changes</h2><ul id="changes"></ul><button id="undo" class="quiet">Undo all changes</button></section>
+    <details><summary>Raw memory</summary><p class="fine">For anyone mapping the unknown settings. The first bytes include the serial number, so think before posting this.</p><pre id="raw" tabindex="0"></pre></details>
+  </div>
+</main>
+<footer>
+  <p><a href="https://github.com/ATCUSA/kerchunk">Source code and bug reports</a>. Free software, GPL-3.0. Message format from <a href="https://github.com/Sentinal777/radius-1225-studio">Radius 1225 Studio</a> and Kamil Palkowski's codeplug_tool. Memory map from the notes of <a href="https://github.com/thatSFguy/modern_Motorola_RSS">modern_Motorola_RSS</a>. DTMF, signalling and accessory pin settings aren't mapped yet. They are left untouched.</p>
+</footer>
+<dialog id="dialog"><h2 id="dtitle"></h2><div id="dbody"></div><div class="bar"><button id="dyes"></button><button id="dno" class="quiet">Cancel</button></div></dialog>
+</body>
+</html>
