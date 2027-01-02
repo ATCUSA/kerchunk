@@ -2,7 +2,7 @@
 
 **https://kerchunk.acole.dev** (also at https://kerchunk.openrms.dev)
 
-Read, edit and write a Motorola GR1225 or R1225 repeater from Chrome or Edge on a computer. No install and no server. Settings stay in the browser: the page's security policy blocks it from sending anything.
+Read, edit and write a Motorola GR1225 or R1225 repeater from Chrome or Edge on a computer. No install and no server. Settings stay in the browser: the page's security policy blocks it from sending anything except page-visit statistics to Cloudflare Web Analytics, which does not include repeater settings.
 
 **Status:** the page works with a real 444-474 MHz GR1225. The other models have not been tried.
 
